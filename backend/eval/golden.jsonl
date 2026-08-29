@@ -1,0 +1,20 @@
+{"id":"mb-tara","corpus":"mahabharata","slice":"factual","question":"What happened when Tara eloped with Chandra?","expected_episodes":[1]}
+{"id":"mb-budha","corpus":"mahabharata","slice":"factual","question":"Who was Budha and why was he cursed in the womb?","expected_episodes":[1]}
+{"id":"mb-ela","corpus":"mahabharata","slice":"factual","question":"How did the Chandravamshis begin with Sudhyumna and Ela?","expected_episodes":[2]}
+{"id":"mb-kacha","corpus":"mahabharata","slice":"factual","question":"How did Kacha learn the Sanjeevini mantra from Shukracharya?","expected_episodes":[2,3]}
+{"id":"mb-yayati","corpus":"mahabharata","slice":"factual","question":"Why did Yayati take Puru's youth instead of Yadu's?","expected_episodes":[3]}
+{"id":"mb-shakuntala","corpus":"mahabharata","slice":"factual","question":"How was Bharata born to Shakuntala and Dushyanta?","expected_episodes":[4]}
+{"id":"mb-ganga","corpus":"mahabharata","slice":"factual","question":"Why did Ganga drown Shantanu's sons?","expected_episodes":[5,6]}
+{"id":"mb-bhishma-vow","corpus":"mahabharata","slice":"factual","question":"How did Devavrata become Bhishma?","expected_episodes":[7]}
+{"id":"mb-dice","corpus":"mahabharata","slice":"name-collision","question":"What happened in the game of dice with Draupadi?","expected_episodes":[31]}
+{"id":"mb-yaksha","corpus":"mahabharata","slice":"factual","question":"What did Yudhishthira answer when the Yaksha asked what must be controlled?","expected_episodes":[39]}
+{"id":"mb-karna-arjuna","corpus":"mahabharata","slice":"name-collision","question":"How does Sadhguru describe the rivalry of Karna and Arjuna?","expected_episodes":[44]}
+{"id":"mb-krishna-end","corpus":"mahabharata","slice":"name-collision","question":"How does Krishna's life end in this telling?","expected_episodes":[61]}
+{"id":"mb-multipart","corpus":"mahabharata","slice":"multi-part","question":"Compare Bhishma's vow with Yudhishthira's answers to the Yaksha.","expected_episodes":[7,39]}
+{"id":"mb-life","corpus":"mahabharata","slice":"life-analogy","question":"I feel trapped by a family duty I never chose. What does Bhishma's story say about that?","expected_episodes":[7]}
+{"id":"mb-caste","corpus":"mahabharata","slice":"name-collision","question":"What does this Mahabharat telling say about the caste system and varna?","expected_episodes":[55]}
+{"id":"mb-yagna","corpus":"mahabharata","slice":"factual","question":"What is the significance of yagna according to Sadhguru in this collection?","expected_episodes":[56]}
+{"id":"gita-arjuna","corpus":"gita","slice":"factual","question":"Why is Arjuna unwilling to fight at the start of the Gita?","expected_episodes":[],"expected_chapters":[1]}
+{"id":"gita-karma","corpus":"gita","slice":"factual","question":"What does Krishna mean by action without attachment to results?","expected_episodes":[],"expected_chapters":[2,3]}
+{"id":"gita-inner","corpus":"gita","slice":"life-analogy","question":"How is the battlefield explained as an inner war?","expected_episodes":[],"expected_chapters":[1]}
+{"id":"gita-dharma","corpus":"gita","slice":"name-collision","question":"What is dharma according to God Talks with Arjuna?","expected_episodes":[],"expected_chapters":[1,2,3]}
