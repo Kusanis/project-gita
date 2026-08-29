@@ -8,6 +8,7 @@ Run from the backend directory:
 from __future__ import annotations
 
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -23,6 +24,23 @@ from app.schemas import ChatTurn
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+try:
+    import spaces
+except ImportError:  # local runs without the Spaces ZeroGPU helper
+    spaces = None
+
+
+def _zerogpu(duration: int = 150):
+    """Required on free ZeroGPU Spaces; no-op locally if `spaces` is missing."""
+
+    def deco(fn):
+        if spaces is None:
+            return fn
+        return spaces.GPU(duration=duration)(fn)
+
+    return deco
+
 
 STARTERS = [
     "I freeze when I have to act, even though I know what is right. What does Krishna say?",
@@ -86,6 +104,7 @@ def _history_to_turns(history: list) -> list[ChatTurn]:
     return turns[-12:]
 
 
+@_zerogpu(duration=150)
 def respond(message: object, history: list) -> str:
     text = _content_to_text(message)
     if not text:
@@ -136,8 +155,8 @@ def main() -> None:
     )
     app = build_app()
     app.queue().launch(
-        server_name="127.0.0.1",
-        server_port=7860,
+        server_name=os.getenv("GRADIO_SERVER_NAME", "127.0.0.1"),
+        server_port=int(os.getenv("GRADIO_SERVER_PORT", "7860")),
         show_error=True,
         theme=theme,
         css=".gradio-container { max-width: 820px !important; }",

@@ -1,14 +1,33 @@
 """Application settings loaded from environment variables."""
 
+from __future__ import annotations
+
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
+_GITA_PDF_NAME = "God-Talks-with-Arjuna_-The-Bhagavad-Gita-PDFDrive.com-.pdf"
+
+# Local monorepo keeps PDFs in the project root (parent of backend/).
+# Hugging Face Spaces keep the PDF next to the app package (Space root == BACKEND_DIR).
 PROJECT_ROOT = BACKEND_DIR.parent
+_candidates = [
+    Path(os.environ["GITA_DATA_DIR"]) if os.environ.get("GITA_DATA_DIR") else None,
+    BACKEND_DIR,
+    BACKEND_DIR.parent,
+    BACKEND_DIR / "data",
+    BACKEND_DIR.parent / "data",
+]
+for _root in _candidates:
+    if _root is not None and (_root / _GITA_PDF_NAME).exists():
+        PROJECT_ROOT = _root
+        break
 
 load_dotenv(BACKEND_DIR / ".env")
+load_dotenv(PROJECT_ROOT / ".env")
 
 
 class Settings(BaseSettings):
